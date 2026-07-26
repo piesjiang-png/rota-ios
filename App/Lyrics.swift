@@ -37,7 +37,14 @@ final class LyricsController: ObservableObject {
         }
     }
 
+    /// Demo mode: inject synced lines directly (App Store previews).
+    func loadDemo(_ lines: [LyricLine]) {
+        loadedKey = "demo"
+        state = .synced(lines)
+    }
+
     func ensureLoaded(title: String, artist: String, album: String, duration: Double) {
+        guard loadedKey != "demo" else { return }
         guard !title.isEmpty else {
             state = .unavailable
             return

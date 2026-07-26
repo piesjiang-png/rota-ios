@@ -37,10 +37,15 @@ final class PlayerModel: ObservableObject {
     private let player = MPMusicPlayerController.systemMusicPlayer
     private var tick: Timer?
     private var lastArtworkKey = ""
+    private var isDemo = false
 
     // MARK: - Lifecycle
 
     func start() {
+        if ProcessInfo.processInfo.environment["ROTA_DEMO"] == "1" {
+            startDemo()
+            return
+        }
         MPMediaLibrary.requestAuthorization { [weak self] status in
             Task { @MainActor in
                 guard let self else { return }
@@ -66,6 +71,41 @@ final class PlayerModel: ObservableObject {
             Task { @MainActor in self?.updatePosition() }
         }
         refresh(trackChanged: true)
+    }
+
+    // MARK: - Demo (App Store screenshots/previews only)
+
+    private func startDemo() {
+        isDemo = true
+        availability = .ready
+        title = DemoContent.title
+        artist = DemoContent.artist
+        album = DemoContent.album
+        duration = DemoContent.duration
+        position = DemoContent.startPosition
+        isPlaying = true
+        if let image = UIImage(named: "DemoCover") {
+            artwork = image
+            Task.detached(priority: .userInitiated) { [weak self] in
+                let blurred = ImageEffects.blurred(image, radius: 32, saturation: 1.35)
+                await MainActor.run { [weak self] in self?.artworkBlurred = blurred }
+            }
+        }
+        lyrics.loadDemo(DemoContent.lines)
+        if ProcessInfo.processInfo.environment["ROTA_DEMO_SCREEN"] == "lyrics" {
+            showLyrics = true
+        }
+        if ProcessInfo.processInfo.environment["ROTA_DEMO_AUTOLYRICS"] == "1" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
+                self?.showLyrics = true
+            }
+        }
+        tick = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, self.isPlaying else { return }
+                self.position = min(self.position + 0.25, self.duration)
+            }
+        }
     }
 
     // MARK: - State
@@ -144,17 +184,29 @@ final class PlayerModel: ObservableObject {
     // MARK: - Controls
 
     func togglePlayPause() {
+        if isDemo {
+            isPlaying.toggle()
+            return
+        }
         if isPlaying { player.pause() } else { player.play() }
         isPlaying.toggle()
     }
 
-    func next() { player.skipToNextItem() }
+    func next() {
+        guard !isDemo else { position = 0; return }
+        player.skipToNextItem()
+    }
 
-    func previous() { player.skipToPreviousItem() }
+    func previous() {
+        guard !isDemo else { position = 0; return }
+        player.skipToPreviousItem()
+    }
 
     func seek(to seconds: Double) {
-        player.currentPlaybackTime = max(0, min(seconds, max(0, duration)))
-        position = seconds
+        let clamped = max(0, min(seconds, max(0, duration)))
+        position = clamped
+        guard !isDemo else { return }
+        player.currentPlaybackTime = clamped
     }
 }
 
