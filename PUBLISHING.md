@@ -1,5 +1,11 @@
 # 📦 Publishing Rota to App Store Connect
 
+> **Current plan (July 2026): macOS first — and only.** The iOS build is on
+> hold (see README): iOS limits third-party control of the system music
+> player, so shipping it now would mean shipping something flaky. Follow §0
+> and §2 for the Mac App Store; §1 stays as reference for a future
+> MusicKit-based iOS player.
+
 The honest, complete path for shipping **Rota for macOS** and **Rota for iOS**
 to the App Store. Written for this project's actual setup (ad-hoc dev builds,
 SwiftPM on macOS, xcodegen on iOS) — follow top to bottom.
