@@ -5,6 +5,66 @@
 	<key>logFormatVersion</key>
 	<integer>12</integer>
 	<key>logs</key>
-	<dict/>
+	<dict>
+		<key>764675F9-E8B6-4D6D-ACFC-99984F13D599</key>
+		<dict>
+			<key>auxiliaryLogUniqueIdentifier</key>
+			<string>421D2A83-24FE-4654-A5D3-81316C701884</string>
+			<key>auxiliaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>className</key>
+			<string>IDESchemeActionsInvocationRecord</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>com.apple.dt.unit.cocoaUnitTest</string>
+			<key>fileName</key>
+			<string>Test-Rota-2026.07.26_2-57-13-+0200.xcresult</string>
+			<key>hasAuxiliaryLog</key>
+			<true/>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>Rota project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>Rota</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Test Rota</string>
+			<key>timeStartedRecording</key>
+			<real>806763433.39792001</real>
+			<key>timeStoppedRecording</key>
+			<real>806763479.58655202</real>
+			<key>title</key>
+			<string>Test Rota</string>
+			<key>uniqueIdentifier</key>
+			<string>764675F9-E8B6-4D6D-ACFC-99984F13D599</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

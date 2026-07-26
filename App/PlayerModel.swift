@@ -86,11 +86,18 @@ final class PlayerModel: ObservableObject {
         isPlaying = true
         if let image = UIImage(named: "DemoCover") {
             artwork = image
+            SharedStore.writeCover(image)
             Task.detached(priority: .userInitiated) { [weak self] in
                 let blurred = ImageEffects.blurred(image, radius: 32, saturation: 1.35)
                 await MainActor.run { [weak self] in self?.artworkBlurred = blurred }
             }
         }
+        // Feed the home-screen widgets with the demo track too.
+        SharedStore.writeNowPlaying(SharedNowPlaying(
+            title: title, artist: artist, album: album,
+            playing: true, duration: duration, position: position, updatedAt: Date()
+        ))
+        WidgetCenter.shared.reloadTimelines(ofKind: SharedStore.widgetKind)
         lyrics.loadDemo(DemoContent.lines)
         if ProcessInfo.processInfo.environment["ROTA_DEMO_SCREEN"] == "lyrics" {
             showLyrics = true

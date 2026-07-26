@@ -13,6 +13,19 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     GENERATE_INFOPLIST_FILE: YES
 
+schemes:
+  Rota:
+    build:
+      targets:
+        Rota: all
+        RotaUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - RotaUITests
+
 targets:
   Rota:
     type: application
@@ -58,3 +71,14 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.io.github.aalemoro.rota
+
+  RotaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.aalemoro.rota-ios.uitests
+    dependencies:
+      - target: Rota
