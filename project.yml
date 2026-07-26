@@ -1,0 +1,60 @@
+name: Rota
+options:
+  bundleIdPrefix: io.github.aalemoro
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: YES
+
+targets:
+  Rota:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.aalemoro.rota-ios
+        INFOPLIST_KEY_CFBundleDisplayName: Rota
+        INFOPLIST_KEY_NSAppleMusicUsageDescription: Rota shows and controls what's playing in Apple Music.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: App/Rota.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.io.github.aalemoro.rota
+    dependencies:
+      - target: RotaWidget
+
+  RotaWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.aalemoro.rota-ios.widget
+        INFOPLIST_KEY_CFBundleDisplayName: Rota
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Widget/Info.plist
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/RotaWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.io.github.aalemoro.rota
